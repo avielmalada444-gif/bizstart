@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BizStart | אזור הלמידה</title>
+<style>
+:root{--bg:#090d0b;--panel:#111a14;--line:#26372a;--green:#9cff57;--muted:#aab4ac}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.7}
+header{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:16px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;color:var(--green);text-decoration:none}header a.back{color:#ddd;text-decoration:none}
+main{max-width:1050px;margin:auto;padding:38px 20px 70px}.eyebrow{color:var(--green);font-size:13px;letter-spacing:2px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.2;margin:10px 0}.lead{color:var(--muted);max-width:720px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:24px 0}
+.progress-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.track{height:10px;background:#26332a;border-radius:20px;overflow:hidden;margin-top:12px}
+.fill{height:100%;width:0;background:var(--green);transition:width .2s}
+.modules{display:grid;gap:14px;margin-top:22px}.module{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.module summary{list-style:none;cursor:pointer;padding:18px;display:flex;align-items:center;gap:14px}.module summary::-webkit-details-marker{display:none}
+.num{color:var(--green);font-weight:bold;font-size:22px;min-width:38px}.module h2{font-size:19px;margin:0}.module small{color:var(--muted)}
+.module-body{padding:0 20px 20px}.lesson{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid #26332a}
+.lesson input{accent-color:var(--green);width:18px;height:18px;margin-top:5px}.lesson label{cursor:pointer}
+.task{background:#0b120d;border-right:3px solid var(--green);padding:13px 15px;margin-top:14px;color:#dce7dd}
+.notice{font-size:13px;color:var(--muted)}button{background:var(--green);color:#091008;border:0;border-radius:8px;padding:11px 16px;font-weight:bold;cursor:pointer;margin-top:12px}
+footer{text-align:center;color:#778078;padding:25px;border-top:1px solid var(--line)}
+@media(max-width:600px){header{padding:16px 5%}main{padding:28px 15px 55px}.panel{padding:17px}.module summary{padding:15px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">BizStart.</a><a class="back" href="index.html">חזרה לאתר הראשי ←</a></header>
+<main>
+<div class="eyebrow">BIZSTART LEARNING</div>
+<h1>אזור הלמידה שלך</h1>
+<p class="lead">כאן מתקדמים צעד אחר צעד. פתחו פרק, עברו על הנושאים וסמנו כל שיעור שסיימתם. ההתקדמות נשמרת בדפדפן במכשיר הזה.</p>
+<div class="panel">
+<div class="progress-head"><strong>ההתקדמות בקורס</strong><strong id="progressText">0 מתוך 28 שיעורים</strong></div>
+<div class="track"><div class="fill" id="progressFill"></div></div>
+<button id="resetBtn" type="button">איפוס התקדמות</button>
+<p class="notice">גרסת תצוגה ראשונית: אין עדיין התחברות לחשבון, סליקה או נעילת תכנים.</p>
+</div>
+<div id="modules" class="modules"></div>
+</main>
+<footer>BizStart © 2026 · לומדים. מתרגלים. מתקדמים.</footer>
+<script>
+const chapters=[
+["מבינים איך עסק דיגיטלי עובד",["מהו עסק דיגיטלי ואיך הוא יוצר ערך","שלושה מודלים: שירותים, מוצרים ושיווק שותפים","בחירת רעיון לפי יכולת, ביקוש והתאמה","תרגול: לזהות בעיה וקהל יעד"]],
+["בוחרים שירות ראשון",["למה מתחילים משירות אחד","בחירת קהל יעד והגדרת הצעה","בניית חבילת שירות ברורה","תרגול: לנסח הצעת ערך"]],
+["עריכת סרטונים לעסקים",["היכרות עם CapCut ו-Canva","מבנה של סרטון קצר ומושך","צילום, עריכה, כתוביות וזכויות יוצרים","פרויקט: שלוש דוגמאות לתיק עבודות"]],
+["ניהול רשתות חברתיות",["היכרות עם הפלטפורמות והקהל","עמודי תוכן ועמודי עסק","בניית לוח תוכן וכתיבת פוסטים","מדידה, תקשורת והרשאות"]],
+["שיווק שותפים",["איך עובד מודל העמלות","בחירת תחום ומוצרים","בדיקת תוכניות שותפים ותנאים","תוכן, גילוי נאות ומדידת תוצאות"]],
+["מציאת לקוחות ותיק עבודות",["בניית תיק עבודות אמין","איתור עסקים ולקוחות מתאימים","כתיבת הודעת פנייה ושיחת היכרות","הכנת הצעה ומעקב אחר פניות"]],
+["תמחור, שירות וצמיחה",["חישוב זמן, עלויות ומחיר","בניית חבילות והצעות מחיר","ניהול לקוחות, תיקונים ותשלומים","פרויקט מסכם ותוכנית פעולה ל-30 יום"]]
+];
+const root=document.getElementById("modules");
+chapters.forEach((chapter,i)=>{
+ const details=document.createElement("details");details.className="module";
+ const summary=document.createElement("summary");
+ const num=document.createElement("div");num.className="num";num.textContent=String(i+1).padStart(2,"0");
+ const info=document.createElement("div");const h=document.createElement("h2");h.textContent=chapter[0];
+ const small=document.createElement("small");small.textContent=chapter[1].length+" שיעורים";
+ info.append(h,small);summary.append(num,info);details.append(summary);
+ const body=document.createElement("div");body.className="module-body";
+ chapter[1].forEach((lesson,j)=>{
+  const row=document.createElement("div");row.className="lesson";
+  const cb=document.createElement("input");cb.type="checkbox";cb.id="lesson-"+i+"-"+j;
+  cb.checked=localStorage.getItem(cb.id)==="1";
+  cb.addEventListener("change",()=>{localStorage.setItem(cb.id,cb.checked?"1":"0");updateProgress()});
+  const label=document.createElement("label");label.htmlFor=cb.id;label.textContent=lesson;
+  row.append(cb,label);body.append(row);
+ });
+ const task=document.createElement("div");task.className="task";task.textContent="משימה מעשית: השלימו את התרגיל בפרק ותעדו את התוצאה בתיק העבודות שלכם.";body.append(task);
+ details.append(body);root.append(details);
+});
+function updateProgress(){
+ const all=[...document.querySelectorAll('input[type="checkbox"]')],done=all.filter(x=>x.checked).length;
+ document.getElementById("progressText").textContent=done+" מתוך "+all.length+" שיעורים";
+ document.getElementById("progressFill").style.width=(done/all.length*100)+"%";
+}
+document.getElementById("resetBtn").addEventListener("click",()=>{
+ if(confirm("לאפס את כל ההתקדמות שנשמרה במכשיר הזה?")){
+  document.querySelectorAll('input[type="checkbox"]').forEach(x=>{x.checked=false;localStorage.removeItem(x.id)});updateProgress();
+ }
+});
+updateProgress();
+</script>
+</body>
+</html>
